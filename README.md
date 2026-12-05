@@ -33,8 +33,11 @@ python cli.py "Xin chào các bạn, hôm nay mình sẽ review một sản ph�
 
 ### 2. Chạy Backend API (FastAPI)
 
-```powershell
-uvicorn api:app --host 0.0.0.0 --port 8000
-```
+Chạy nhanh chế độ dev (tự reload khi sửa code, giống `npm run dev`):
 
-Mở trình duyệt vào `http://localhost:8000/docs` để test trực tiếp giao diện Swagger (`GET /voices`, `POST /tts`).
+```powershell
+.\dev
+```
+*(Hoặc double-click vào file `dev.bat`).*
+
+Mở trình duyệt vào `http://127.0.0.1:8000/docs` để test trực tiếp giao diện Swagger (`GET /voices`, `POST /tts`).
