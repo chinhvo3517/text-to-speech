@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated audio outputs
+outputs/*.wav
+outputs/*.mp3
+
+# Environment variables & IDE
+.env
+.vscode/
+.idea/

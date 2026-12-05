@@ -1,0 +1,7 @@
+vieneu>=3.8.6
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.9.0
+
+# Optional: For NVIDIA GPU acceleration on Windows (run manually if needed):
+# pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
