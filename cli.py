@@ -1,19 +1,24 @@
 import argparse
 from pathlib import Path
 
+from config import settings
 from engines import VieNeuEngine
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Vietnamese TTS CLI (VieNeu-TTS)")
     parser.add_argument("text", nargs="?", help="Văn bản cần đọc")
-    parser.add_argument("--voice", default=None, help="Tên giọng đọc (dùng --list-voices để xem)")
-    parser.add_argument("--mode", default="v3turbo", choices=["v3turbo", "v3nano"], help="Chế độ model")
-    parser.add_argument("--out", default="outputs/sample.wav", help="Đường dẫn file .wav đầu ra")
+    parser.add_argument("--voice", default=settings.tts_default_voice, help="Tên giọng đọc (dùng --list-voices để xem)")
+    parser.add_argument("--mode", default=settings.tts_mode, choices=["v3turbo", "v3nano"], help="Chế độ model")
+    parser.add_argument("--out", default=str(settings.output_dir / "sample.wav"), help="Đường dẫn file .wav đầu ra")
     parser.add_argument("--list-voices", action="store_true", help="Liệt kê các giọng đọc có sẵn")
     args = parser.parse_args()
 
-    engine = VieNeuEngine(mode=args.mode)
+    engine = VieNeuEngine(
+        mode=args.mode,
+        device=settings.tts_device,
+        backend=settings.tts_backend,
+    )
 
     if args.list_voices:
         print("Danh sách giọng đọc có sẵn:")

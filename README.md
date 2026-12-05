@@ -4,10 +4,27 @@ Dự án Text-to-Speech tiếng Việt chạy local, sử dụng **VieNeu-TTS** 
 
 ## Cấu trúc thư mục
 
+- `config.py` — Đọc biến môi trường từ `.env`
+- `.env.example` — File mẫu cấu hình biến môi trường (copy thành `.env` khi clone mới)
 - `engines/` — Lớp trừu tượng `BaseTTSEngine` và cài đặt `VieNeuEngine` (dễ mở rộng thêm clone giọng ở giai đoạn sau)
 - `cli.py` — Script dòng lệnh để tạo file `.wav` nhanh
 - `api.py` — Backend REST API (`FastAPI`) sẵn sàng kết nối với app điện thoại hoặc tool tự động
+- `dev.bat` — Lệnh chạy nhanh backend chế độ dev (`.\dev`)
 - `outputs/` — Thư mục chứa file `.wav` đầu ra
+
+## Cấu hình `.env`
+
+Khi clone repo về máy mới, copy `.env.example` thành `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Các biến chính trong `.env`:
+- `APP_HOST`, `APP_PORT`, `APP_RELOAD` — Cấu hình server FastAPI
+- `TTS_MODE` (`v3turbo` hoặc `v3nano`), `TTS_DEVICE` (`auto`, `cpu`, `cuda`), `TTS_BACKEND` (`auto`, `onnx`, `torch`)
+- `TTS_DEFAULT_VOICE` — Giọng đọc mặc định khi không truyền tham số `voice`
+- `HF_HUB_OFFLINE=1` — Bật chế độ offline hoàn toàn (sau khi đã tải model lần đầu) để không kiểm tra mạng mỗi lần chạy
 
 ## Cách sử dụng
 
